@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>커뮤 로그 편집기 v3.0</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1>커뮤 로그 편집기 v3.0</h1>
+
+  <section class="panel">
+    <h2>파일</h2>
+    <input type="file" id="fileInput" accept=".txt" />
+  </section>
+
+  <section class="panel">
+    <h2>캐릭터</h2>
+    <div id="characterList"></div>
+  </section>
+
+  <section class="panel settings-panel">
+    <h2>문서 / 보기</h2>
+
+    <label>
+      보기 방식
+      <select id="viewModeSelect">
+        <option value="continuous">연속 보기</option>
+        <option value="paged">페이지 보기</option>
+      </select>
+    </label>
+
+    <label>
+      문서 크기
+      <select id="pageSizeSelect">
+        <option value="a4">A4</option>
+        <option value="a5">A5</option>
+        <option value="b5">B5</option>
+        <option value="web">웹 이미지</option>
+        <option value="custom">사용자 지정</option>
+      </select>
+    </label>
+
+    <label>
+      방향
+      <select id="orientationSelect">
+        <option value="portrait">세로</option>
+        <option value="landscape">가로</option>
+      </select>
+    </label>
+
+    <label>
+      사용자 너비(px)
+      <input type="number" id="customWidthInput" min="100" max="5000" value="794" />
+    </label>
+
+    <label>
+      사용자 높이(px)
+      <input type="number" id="customHeightInput" min="100" max="8000" value="1123" />
+    </label>
+
+    <label>
+      연속 보기 본문 너비(px)
+      <input type="number" id="continuousWidthInput" min="100" max="3000" value="820" />
+    </label>
+
+    <label>
+      PNG 저장 방식
+      <select id="pngModeSelect">
+        <option value="single">한 장으로 저장</option>
+        <option value="paged">페이지별 저장</option>
+      </select>
+    </label>
+
+    <label>
+      <input type="checkbox" id="showPageNumberInput" checked />
+      쪽수 표시
+    </label>
+
+    <label>
+      쪽수 크기(px)
+      <input type="number" id="pageNumberSizeInput" min="1" max="200" value="12" />
+    </label>
+
+    <label>
+      쪽수 위치
+      <select id="pageNumberPositionSelect">
+        <option value="bottom-center">아래 가운데</option>
+        <option value="bottom-left">아래 왼쪽</option>
+        <option value="bottom-right">아래 오른쪽</option>
+        <option value="top-center">위 가운데</option>
+        <option value="top-left">위 왼쪽</option>
+        <option value="top-right">위 오른쪽</option>
+      </select>
+    </label>
+
+    <label>
+      쪽수 여백(px)
+      <input type="number" id="pageNumberOffsetInput" min="0" max="500" value="18" />
+    </label>
+  </section>
+
+  <section class="panel settings-panel">
+    <h2>디자인</h2>
+
+    <label>
+      <input type="checkbox" id="showTimeInput" checked />
+      날짜/시간 표시
+    </label>
+
+    <label>
+      날짜/시간 크기(px)
+      <input type="number" id="timeSizeInput" min="1" max="200" value="13" />
+    </label>
+
+    <label>
+      배경색
+      <input type="color" id="backgroundColorInput" value="#ffffff" />
+    </label>
+
+    <label>
+      본문색
+      <select id="textColorSelect">
+        <option value="black">검은색</option>
+        <option value="white">흰색</option>
+      </select>
+    </label>
+
+    <label>
+      폰트
+      <select id="fontSelect">
+        <option value="sans-serif">고딕</option>
+        <option value="serif">명조</option>
+        <option value="monospace">고정폭</option>
+      </select>
+    </label>
+
+    <label>
+      글자 크기(px)
+      <input type="number" id="fontSizeInput" min="1" max="200" value="16" />
+    </label>
+
+    <label>
+      줄간격
+      <input type="number" id="lineHeightInput" min="0.5" max="10" step="0.1" value="1.8" />
+    </label>
+
+    <label>
+      자간(px)
+      <input type="number" id="letterSpacingInput" min="-10" max="50" step="0.1" value="0" />
+    </label>
+
+    <label>
+      대화 간격(px)
+      <input type="number" id="messageGapInput" min="0" max="500" value="18" />
+    </label>
+
+    <label>
+      좌우 여백(px)
+      <input type="number" id="paddingXInput" min="0" max="500" value="48" />
+    </label>
+
+    <label>
+      위아래 여백(px)
+      <input type="number" id="paddingYInput" min="0" max="500" value="56" />
+    </label>
+
+    <label>
+      이름 크기(px)
+      <input type="number" id="nameSizeInput" min="1" max="200" value="15" />
+    </label>
+
+    <label>
+      <input type="checkbox" id="sameNameSizeAsBodyInput" />
+      이름 크기를 본문과 같게
+    </label>
+
+    <label>
+      이름-본문 간격(px)
+      <input type="number" id="nameBodyGapInput" min="0" max="300" value="8" />
+    </label>
+
+    <label>
+      <input type="checkbox" id="showDividerInput" checked />
+      구분선 표시
+    </label>
+
+    <label>
+      구분선 색
+      <input type="color" id="dividerColorInput" value="#cccccc" />
+    </label>
+
+    <label>
+      구분선 두께(px)
+      <input type="number" id="dividerWidthInput" min="0" max="50" value="1" />
+    </label>
+
+    <label>
+      <input type="checkbox" id="showMentionInput" checked />
+      @태그 표시
+    </label>
+
+    <label>
+      <input type="checkbox" id="replaceEllipsisInput" checked />
+      ... 을 … 으로 바꾸기
+    </label>
+  </section>
+
+  <section class="panel buttons">
+    <label>
+      저장 파일명
+      <input type="text" id="fileNameInput" value="conversation" />
+    </label>
+
+    <button id="autoFileNameBtn">선택 캐릭터명으로 파일명 설정</button>
+    <button id="renderBtn">대화 보기</button>
+    <button id="exportHtmlBtn">HTML 저장</button>
+    <button id="exportPngBtn">PNG 저장</button>
+    <button id="exportPdfBtn">PDF 저장</button>
+    <button id="exportEpubBtn">EPUB 저장</button>
+  </section>
+
+  <main id="viewer">
+    <p class="empty">txt 파일을 업로드해 주세요.</p>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+
+  <script src="parser.js"></script>
+  <script src="filter.js"></script>
+  <script src="renderer.js"></script>
+  <script src="exporter.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
